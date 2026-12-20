@@ -1,3 +1,5 @@
+import Foundation
+
 /// Character convenience extensions.
 public extension Character {
     /// Returns `true` if this character is an ASCII vowel (`a`, `e`, `i`, `o`, `u`).
@@ -5,9 +7,9 @@ public extension Character {
         "aeiouAEIOU".contains(self)
     }
 
-    /// Returns `true` if this character is a letter and not an ASCII vowel.
+    /// Returns `true` if this character is an ASCII consonant (an ASCII letter that is not a vowel).
     var isConsonant: Bool {
-        isLetter && !isVowel
+        isASCII && isLetter && !isVowel
     }
 
     /// Returns `true` if this character represents a number.
@@ -25,15 +27,13 @@ public extension Character {
         !isLetter && !isNumber && !isWhitespace && !isNewline
     }
 
-    /// Returns the single-character uppercased form, or `self` when uppercasing
-    /// expands to multiple characters (for example, `"ß"` → `"SS"`).
+    /// Single-character uppercased form, or `self` if it expands to multiple characters.
     var uppercased: Character {
         let result = String(self).uppercased()
         return result.count == 1 ? result[result.startIndex] : self
     }
 
-    /// Returns the single-character lowercased form, or `self` when lowercasing
-    /// expands to multiple characters.
+    /// Single-character lowercased form, or `self` if it expands to multiple characters.
     var lowercased: Character {
         let result = String(self).lowercased()
         return result.count == 1 ? result[result.startIndex] : self

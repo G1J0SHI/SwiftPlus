@@ -3,7 +3,7 @@ import Foundation
 /// Namespace exposing static wrappers for `SwiftPlus` extensions.
 public enum SwiftPlus {
     /// Current semantic version of `SwiftPlus`.
-    public static let version = "1.2.0"
+    public static let version = "2.0.0"
 }
 
 /// Static `String` extension wrappers.
@@ -219,4 +219,34 @@ public extension SwiftPlus {
     static func hexString(_ data: Data) -> String { data.hexString }
     static func utf8String(_ data: Data) -> String? { data.utf8String }
     static func prettyPrintedJSON(_ data: Data) -> String? { data.prettyPrintedJSON }
+}
+
+/// Static `Result` extension wrappers.
+public extension SwiftPlus {
+    static func value<S, F: Error>(_ result: Result<S, F>) -> S? { result.value }
+    static func error<S, F: Error>(_ result: Result<S, F>) -> F? { result.error }
+    static func isSuccess<S, F: Error>(_ result: Result<S, F>) -> Bool { result.isSuccess }
+    static func isFailure<S, F: Error>(_ result: Result<S, F>) -> Bool { result.isFailure }
+}
+
+/// Static async extension wrappers.
+public extension SwiftPlus {
+    static func asyncMap<S: Sequence, T>(_ sequence: S, _ transform: (S.Element) async throws -> T) async rethrows -> [T] {
+        try await sequence.asyncMap(transform)
+    }
+
+    static func asyncCompactMap<S: Sequence, T>(_ sequence: S, _ transform: (S.Element) async throws -> T?) async rethrows -> [T] {
+        try await sequence.asyncCompactMap(transform)
+    }
+
+    static func sleep(seconds: Double) async throws {
+        try await Task.sleep(seconds: seconds)
+    }
+}
+
+/// Static `Bundle` extension wrappers.
+public extension SwiftPlus {
+    static func appVersion(_ bundle: Bundle = .main) -> String? { bundle.appVersion }
+    static func buildNumber(_ bundle: Bundle = .main) -> String? { bundle.buildNumber }
+    static func displayName(_ bundle: Bundle = .main) -> String? { bundle.displayName }
 }

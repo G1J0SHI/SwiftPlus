@@ -7,7 +7,7 @@
 ![Platforms](https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fg1j0shi%2Fswiftplus%2Fbadge%3Ftype%3Dplatforms)
 ![CI](https://github.com/G1J0SHI/SwiftPlus/actions/workflows/ci.yml/badge.svg)
 
-Lightweight Swift extensions for `String`, `Character`, `Int`, `Double`, and `Bool`.
+Lightweight Swift extensions for `String`, `Character`, `Int`, `Double`, `Bool`, `Collection`, `Dictionary`, `Optional`, `Comparable`, `Date`, `URL`, and `Data`.
 
 ## Install
 
@@ -28,10 +28,11 @@ pod 'SwiftPlus'
 ```swift
 import SwiftPlus
 
-"  hello world  ".trimmed.firstWord // "hello"
-"yes".toBool                        // true
-Character("ß").uppercased           // "ß" (safe single-character mapping)
-17.isPrime                          // true
-1000.0.log10                        // 3.0
-false.toggled.toInt                 // 1
+"  hello world  ".trimmed.firstWord       // "hello"
+"Bearer token".removingPrefix("Bearer ")  // "token"
+21.factorial                              // nil
+[1, 2, 2, 3].unique()                     // [1, 2, 3]
+15.clamped(to: 0 ... 10)                  // 10
+Date().adding(days: 1).isTomorrow         // true
+Data([0xDE, 0xAD]).hexString              // "dead"
 ```

@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.0]
+
+- Added `Collection`, `Sequence`, `Dictionary`, `Optional`, `Comparable`, `Date`, `URL`, and `Data` extensions.
+
 ## [1.1.0]
 
 - Fix edge-case bugs.

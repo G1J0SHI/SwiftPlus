@@ -32,6 +32,7 @@ jobs:
           swift package --allow-writing-to-directory .build/docs \
             generate-documentation \
             --target SwiftPlus \
+            --target SwiftUIPlus \
             --output-path .build/docs \
             --transform-for-static-hosting \
             --hosting-base-path SwiftPlus \

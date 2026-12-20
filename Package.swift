@@ -17,6 +17,10 @@ let package = Package(
             name: "SwiftPlus",
             targets: ["SwiftPlus"]
         ),
+        .library(
+            name: "SwiftUIPlus",
+            targets: ["SwiftUIPlus"]
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-docc-plugin", from: "1.5.0"),
@@ -25,9 +29,17 @@ let package = Package(
         .target(
             name: "SwiftPlus"
         ),
+        .target(
+            name: "SwiftUIPlus",
+            dependencies: ["SwiftPlus"]
+        ),
         .testTarget(
             name: "SwiftPlusTests",
             dependencies: ["SwiftPlus"]
+        ),
+        .testTarget(
+            name: "SwiftUIPlusTests",
+            dependencies: ["SwiftUIPlus"]
         ),
     ]
 )

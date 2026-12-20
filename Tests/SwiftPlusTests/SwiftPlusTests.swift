@@ -4,7 +4,7 @@ import Testing
 
 struct SwiftPlusTests {
     @Test func version() {
-        #expect(SwiftPlus.version == "1.2.0")
+        #expect(SwiftPlus.version == "2.0.0")
     }
 }
 
@@ -166,5 +166,38 @@ extension SwiftPlusTests {
         #expect(SwiftPlus.hexString(Data([0xDE, 0xAD, 0xBE, 0xEF])) == "deadbeef")
         #expect(SwiftPlus.utf8String(Data("hi".utf8)) == "hi" && SwiftPlus.utf8String(Data([0xFF])) == nil)
         #expect(SwiftPlus.prettyPrintedJSON(Data(#"{"b":2,"a":1}"#.utf8))?.contains("\"a\" : 1") == true)
+    }
+}
+
+/// `Result` wrapper tests.
+extension SwiftPlusTests {
+    @Test func result() {
+        enum SampleError: Error, Equatable { case boom }
+        let ok: Result<Int, SampleError> = .success(42)
+        let err: Result<Int, SampleError> = .failure(.boom)
+        #expect(SwiftPlus.isSuccess(ok) && !SwiftPlus.isFailure(ok))
+        #expect(SwiftPlus.value(ok) == 42 && SwiftPlus.error(ok) == nil)
+        #expect(SwiftPlus.isFailure(err) && !SwiftPlus.isSuccess(err))
+        #expect(SwiftPlus.value(err) == nil && SwiftPlus.error(err) == .boom)
+    }
+}
+
+/// Async wrapper tests.
+extension SwiftPlusTests {
+    @Test func async() async throws {
+        let doubled = await SwiftPlus.asyncMap([1, 2, 3]) { $0 * 2 }
+        #expect(doubled == [2, 4, 6])
+        let evens: [Int] = await SwiftPlus.asyncCompactMap([1, 2, 3, 4]) { $0.isEven ? $0 : nil }
+        #expect(evens == [2, 4])
+        try await SwiftPlus.sleep(seconds: 0)
+    }
+}
+
+/// `Bundle` wrapper tests.
+extension SwiftPlusTests {
+    @Test func bundle() {
+        _ = SwiftPlus.appVersion()
+        _ = SwiftPlus.buildNumber()
+        _ = SwiftPlus.displayName()
     }
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## [2.0.0]
+
+- Split into `SwiftPlus` (Foundation) and `SwiftUIPlus` (SwiftUI) products.
+
 ## [1.2.0]
 
 - Added `Collection`, `Sequence`, `Dictionary`, `Optional`, `Comparable`, `Date`, `URL`, and `Data` extensions.

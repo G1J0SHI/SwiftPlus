@@ -1,23 +1,17 @@
-/// A collection of useful extensions for the `Bool` type.
-///
+/// Boolean convenience extensions.
 public extension Bool {
-    var isTrue: Bool {
-        return self == true
-    }
+    /// Returns `true` when this value is `true`.
+    var isTrue: Bool { self }
 
-    var isFalse: Bool {
-        return self == false
-    }
+    /// Returns `true` when this value is `false`.
+    var isFalse: Bool { !self }
 
-    var toggled: Bool {
-        return !self
-    }
+    /// Returns the negated value without mutating `self`.
+    var toggled: Bool { !self }
 
-    var toString: String {
-        return self ? "true" : "false"
-    }
+    /// Returns `"true"` or `"false"`.
+    var toString: String { self ? "true" : "false" }
 
-    var toInt: Int {
-        return self ? 1 : 0
-    }
+    /// Returns `1` for `true` and `0` for `false`.
+    var toInt: Int { self ? 1 : 0 }
 }

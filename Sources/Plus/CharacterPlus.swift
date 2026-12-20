@@ -1,43 +1,56 @@
-/// A collection of useful extensions for the `Character` type.
-///
+/// Character convenience extensions.
 public extension Character {
+    /// Returns `true` if this character is an ASCII vowel (`a`, `e`, `i`, `o`, `u`).
     var isVowel: Bool {
-        return "aeiouAEIOU".contains(self)
+        "aeiouAEIOU".contains(self)
     }
 
+    /// Returns `true` if this character is a letter and not an ASCII vowel.
     var isConsonant: Bool {
-        return isLetter && !isVowel
+        isLetter && !isVowel
     }
 
+    /// Returns `true` if this character represents a number.
     var isDigit: Bool {
-        return isNumber
+        isNumber
     }
 
+    /// Returns `true` if this character is whitespace or a newline.
     var isWhitespaceOrNewline: Bool {
-        return isWhitespace || isNewline
+        isWhitespace || isNewline
     }
 
+    /// Returns `true` if this character is neither a letter, number, nor whitespace.
     var isSpecialCharacter: Bool {
-        return !isLetter && !isNumber && !isWhitespace && !isNewline
+        !isLetter && !isNumber && !isWhitespace && !isNewline
     }
 
+    /// Returns the single-character uppercased form, or `self` when uppercasing
+    /// expands to multiple characters (for example, `"ß"` → `"SS"`).
     var uppercased: Character {
-        return Character(self.uppercased())
+        let result = String(self).uppercased()
+        return result.count == 1 ? result[result.startIndex] : self
     }
 
+    /// Returns the single-character lowercased form, or `self` when lowercasing
+    /// expands to multiple characters.
     var lowercased: Character {
-        return Character(self.lowercased())
+        let result = String(self).lowercased()
+        return result.count == 1 ? result[result.startIndex] : self
     }
 
+    /// Returns the ASCII scalar value when available.
     var toAscii: Int? {
-        return asciiValue.map { Int($0) }
+        asciiValue.map(Int.init)
     }
 
+    /// Returns the integer value of a decimal digit character, or `nil`.
     var toInt: Int? {
-        return Int(String(self))
+        Int(String(self))
     }
 
+    /// Converts this character to a single-character `String`.
     var toString: String {
-        return String(self)
+        String(self)
     }
 }

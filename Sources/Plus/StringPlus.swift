@@ -1,50 +1,59 @@
-/// A collection of useful extensions for the `String` type.
-///
+import Foundation
+
+/// String convenience extensions.
 public extension String {
+    /// Returns `true` if non-empty and every character is numeric.
     var isNumeric: Bool {
-        return !isEmpty && allSatisfy { $0.isNumber }
+        !isEmpty && allSatisfy(\.isNumber)
     }
 
+    /// Returns `true` if non-empty and every character is a letter.
     var isAlphabetic: Bool {
-        return !isEmpty && allSatisfy { $0.isLetter }
+        !isEmpty && allSatisfy(\.isLetter)
     }
 
+    /// Returns `true` if non-empty and every character is a letter or number.
     var isAlphanumeric: Bool {
-        return !isEmpty && allSatisfy { $0.isLetter || $0.isNumber }
+        !isEmpty && allSatisfy { $0.isLetter || $0.isNumber }
     }
 
+    /// Uppercases only the first character while preserving the rest of the string.
     var capitalized: String {
-        return prefix(1).capitalized + dropFirst()
+        guard let first else { return "" }
+        return String(first).uppercased() + dropFirst()
     }
 
+    /// Strips leading and trailing whitespace and newlines.
     var trimmed: String {
-        return trimmingCharacters(in: .whitespacesAndNewlines)
+        trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    /// First whitespace-delimited word, or `nil` when empty or whitespace-only.
     var firstWord: String? {
-        return components(separatedBy: .whitespacesAndNewlines).first
+        split(whereSeparator: \.isWhitespace).first.map(String.init)
     }
 
+    /// Last whitespace-delimited word, or `nil` when empty or whitespace-only.
     var lastWord: String? {
-        return components(separatedBy: .whitespacesAndNewlines).last
+        split(whereSeparator: \.isWhitespace).last.map(String.init)
     }
 
-    var toInt: Int? {
-        return Int(self)
-    }
+    /// Parses this string as an `Int`, or `nil`.
+    var toInt: Int? { Int(self) }
 
-    var toDouble: Double? {
-        return Double(self)
-    }
+    /// Parses this string as a `Double`, or `nil`.
+    var toDouble: Double? { Double(self) }
 
+    /// Parses common boolean literals (`true`/`yes`/`1`, `false`/`no`/`0`),
+    /// ignoring surrounding whitespace and letter case.
     var toBool: Bool? {
-        switch lowercased() {
-            case "true", "yes", "1":
-                return true
-            case "false", "no", "0":
-                return false
-            default:
-                return nil
+        switch trimmed.lowercased() {
+        case "true", "yes", "1":
+            true
+        case "false", "no", "0":
+            false
+        default:
+            nil
         }
     }
 }

@@ -1,47 +1,49 @@
-/// A collection of useful extensions for the `Int` type.
-///
+/// Integer convenience extensions.
 public extension Int {
-    var isEven: Bool {
-        return self % 2 == 0
-    }
+    /// Returns `true` when divisible by 2.
+    var isEven: Bool { isMultiple(of: 2) }
 
-    var isOdd: Bool {
-        return self % 2 != 0
-    }
+    /// Returns `true` when not divisible by 2.
+    var isOdd: Bool { !isEven }
 
+    /// Returns `true` if this integer is prime.
     var isPrime: Bool {
-        guard self > 1 else { return false }
-        for i in 2 ..< Int(sqrt(Double(self))) + 1 {
-            if self % i == 0 { return false }
+        if self < 2 { return false }
+        if self < 4 { return true }
+        if isMultiple(of: 2) || isMultiple(of: 3) { return false }
+
+        var divisor = 5
+        while divisor <= self / divisor {
+            if isMultiple(of: divisor) || isMultiple(of: divisor + 2) {
+                return false
+            }
+            divisor += 6
         }
         return true
     }
 
-    var toBinary: String {
-        return String(self, radix: 2)
-    }
+    /// Base-2 string representation.
+    var toBinary: String { String(self, radix: 2) }
 
-    var toHexadecimal: String {
-        return String(self, radix: 16)
-    }
+    /// Base-16 (lowercase) string representation.
+    var toHexadecimal: String { String(self, radix: 16) }
 
-    var toOctal: String {
-        return String(self, radix: 8)
-    }
+    /// Base-8 string representation.
+    var toOctal: String { String(self, radix: 8) }
 
+    /// Iterative factorial (n!) for non-negative integers that fit in `Int`.
     var factorial: Int {
-        return self <= 1 ? 1 : self * (self - 1).factorial
+        precondition(self >= 0, "factorial is undefined for negative integers")
+        if self <= 1 { return 1 }
+        return (2 ... self).reduce(1, *)
     }
 
-    var absolute: Int {
-        return Swift.abs(self)
-    }
+    /// Magnitude (absolute value).
+    var absolute: Int { Swift.abs(self) }
 
-    var squared: Int {
-        return self * self
-    }
+    /// Square (n²).
+    var squared: Int { self * self }
 
-    var cubed: Int {
-        return self * self * self
-    }
+    /// Cube (n³).
+    var cubed: Int { self * self * self }
 }

@@ -1,43 +1,43 @@
-/// A collection of useful extensions for the `Double` type.
-///
+#if canImport(Darwin)
+    import Darwin
+#elseif canImport(Glibc)
+    import Glibc
+#elseif canImport(Musl)
+    import Musl
+#endif
+
+private func mathLog10(_ x: Double) -> Double { log10(x) }
+private func mathExp(_ x: Double) -> Double { exp(x) }
+
+/// Floating-point convenience extensions.
 public extension Double {
-    var toInt: Int {
-        return Int(self)
-    }
+    /// Truncates this value to an `Int`.
+    var toInt: Int { Int(self) }
 
-    var ln: Double {
-        return log(self)
-    }
+    /// Natural logarithm (ln x).
+    var ln: Double { log(self) }
 
-    var log10: Double {
-        return log(self) / log(10)
-    }
+    /// Base-10 logarithm (log₁₀ x).
+    var log10: Double { mathLog10(self) }
 
-    var exp: Double {
-        return Foundation.exp(self)
-    }
+    /// Natural exponential (eˣ).
+    var exp: Double { mathExp(self) }
 
-    var absolute: Double {
-        return Swift.abs(self)
-    }
+    /// Magnitude (absolute value).
+    var absolute: Double { Swift.abs(self) }
 
-    var squared: Double {
-        return self * self
-    }
+    /// Square (x²).
+    var squared: Double { self * self }
 
-    var cubed: Double {
-        return self * self * self
-    }
+    /// Cube (x³).
+    var cubed: Double { self * self * self }
 
-    var sine: Double {
-        return sin(self)
-    }
+    /// Sine of this angle in radians.
+    var sine: Double { sin(self) }
 
-    var cosine: Double {
-        return cos(self)
-    }
+    /// Cosine of this angle in radians.
+    var cosine: Double { cos(self) }
 
-    var tangent: Double {
-        return tan(self)
-    }
+    /// Tangent of this angle in radians.
+    var tangent: Double { tan(self) }
 }
